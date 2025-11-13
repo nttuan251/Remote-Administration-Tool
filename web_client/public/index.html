@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAT Web Controller</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-desktop"></i>
+                <h1>RAT Web Controller</h1>
+            </div>
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-dot disconnected"></span>
+                <span class="status-text">Disconnected</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="connection-panel">
+                    <h3><i class="fas fa-plug"></i> Kết nối</h3>
+                    <div class="form-group">
+                        <label for="serverIP">IP Address của RAT Server:</label>
+                        <input type="text" id="serverIP" placeholder="192.168.1.100" value="127.0.0.1">
+                    </div>
+                    <button id="connectBtn" class="btn btn-primary">
+                        <i class="fas fa-plug"></i> Kết nối
+                    </button>
+                    <button id="disconnectBtn" class="btn btn-danger" style="display: none;">
+                        <i class="fas fa-times"></i> Ngắt kết nối
+                    </button>
+                </div>
+
+                <nav class="features-menu">
+                    <h3><i class="fas fa-list"></i> Chức năng</h3>
+                    <button class="menu-item" data-feature="keylogger" disabled>
+                        <i class="fas fa-keyboard"></i> Keylogger
+                    </button>
+                    <button class="menu-item" data-feature="process" disabled>
+                        <i class="fas fa-tasks"></i> Process Manager
+                    </button>
+                    <button class="menu-item" data-feature="application" disabled>
+                        <i class="fas fa-window-restore"></i> Application Manager
+                    </button>
+                    <button class="menu-item" data-feature="registry" disabled>
+                        <i class="fas fa-database"></i> Registry Editor
+                    </button>
+                    <button class="menu-item" data-feature="screenshot" disabled>
+                        <i class="fas fa-camera"></i> Screenshot
+                    </button>
+                    <button class="menu-item" data-feature="shutdown" disabled>
+                        <i class="fas fa-power-off"></i> Shutdown
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <!-- Welcome Screen -->
+                <div id="welcomeScreen" class="feature-panel active">
+                    <div class="welcome-content">
+                        <i class="fas fa-desktop welcome-icon"></i>
+                        <h2>Chào mừng đến RAT Web Controller</h2>
+                        <p>Nhập địa chỉ IP của RAT Server và nhấn Kết nối để bắt đầu</p>
+                        <div class="info-box">
+                            <h3><i class="fas fa-info-circle"></i> Hướng dẫn:</h3>
+                            <ol>
+                                <li>Đảm bảo RAT Server đang chạy trên máy đích (port 5656)</li>
+                                <li>Nhập địa chỉ IP của máy đích vào ô bên trái</li>
+                                <li>Nhấn nút "Kết nối"</li>
+                                <li>Chọn chức năng từ menu bên trái để điều khiển</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Keylogger Panel -->
+                <div id="keyloggerPanel" class="feature-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-keyboard"></i> Keylogger</h2>
+                        <div class="panel-actions">
+                            <button id="hookBtn" class="btn btn-success">
+                                <i class="fas fa-play"></i> Bắt đầu ghi
+                            </button>
+                            <button id="unhookBtn" class="btn btn-warning" disabled>
+                                <i class="fas fa-stop"></i> Dừng ghi
+                            </button>
+                            <button id="clearLogsBtn" class="btn btn-secondary">
+                                <i class="fas fa-trash"></i> Xóa màn hình
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel-content">
+                        <div class="output-box" id="keyloggerOutput">
+                            <p class="placeholder">Nhấn "Bắt đầu ghi" để bắt đầu theo dõi phím...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Process Manager Panel -->
+                <div id="processPanel" class="feature-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-tasks"></i> Process Manager</h2>
+                        <div class="panel-actions">
+                            <button id="viewProcessBtn" class="btn btn-info">
+                                <i class="fas fa-list"></i> Xem danh sách
+                            </button>
+                            <button id="killProcessBtn" class="btn btn-danger">
+                                <i class="fas fa-skull"></i> Kill Process
+                            </button>
+                            <button id="startProcessBtn" class="btn btn-success">
+                                <i class="fas fa-play"></i> Start Process
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel-content">
+                        <div class="output-box" id="processOutput">
+                            <p class="placeholder">Nhấn "Xem danh sách" để hiển thị các process...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Application Manager Panel -->
+                <div id="applicationPanel" class="feature-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-window-restore"></i> Application Manager</h2>
+                        <div class="panel-actions">
+                            <button id="viewAppBtn" class="btn btn-info">
+                                <i class="fas fa-list"></i> Xem danh sách
+                            </button>
+                            <button id="killAppBtn" class="btn btn-danger">
+                                <i class="fas fa-times"></i> Đóng App
+                            </button>
+                            <button id="startAppBtn" class="btn btn-success">
+                                <i class="fas fa-play"></i> Mở App
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel-content">
+                        <div class="output-box" id="applicationOutput">
+                            <p class="placeholder">Nhấn "Xem danh sách" để hiển thị các ứng dụng...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registry Editor Panel -->
+                <div id="registryPanel" class="feature-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-database"></i> Registry Editor</h2>
+                    </div>
+                    <div class="panel-content">
+                        <div class="registry-tabs">
+                            <button class="tab-btn active" data-tab="getValue">Get Value</button>
+                            <button class="tab-btn" data-tab="setValue">Set Value</button>
+                            <button class="tab-btn" data-tab="deleteValue">Delete Value</button>
+                            <button class="tab-btn" data-tab="createKey">Create Key</button>
+                            <button class="tab-btn" data-tab="deleteKey">Delete Key</button>
+                        </div>
+
+                        <!-- Get Value Tab -->
+                        <div class="tab-content active" id="getValueTab">
+                            <div class="form-group">
+                                <label>Registry Path:</label>
+                                <input type="text" id="getPath" placeholder="HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion">
+                            </div>
+                            <div class="form-group">
+                                <label>Value Name:</label>
+                                <input type="text" id="getValueName" placeholder="ProgramFilesDir">
+                            </div>
+                            <button id="getValueBtn" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Lấy giá trị
+                            </button>
+                            <div class="output-box" id="getValueOutput"></div>
+                        </div>
+
+                        <!-- Set Value Tab -->
+                        <div class="tab-content" id="setValueTab">
+                            <div class="form-group">
+                                <label>Registry Path:</label>
+                                <input type="text" id="setPath" placeholder="HKEY_CURRENT_USER\Software\MyApp">
+                            </div>
+                            <div class="form-group">
+                                <label>Value Name:</label>
+                                <input type="text" id="setValueName" placeholder="MySetting">
+                            </div>
+                            <div class="form-group">
+                                <label>Value:</label>
+                                <input type="text" id="setValue" placeholder="123">
+                            </div>
+                            <div class="form-group">
+                                <label>Type:</label>
+                                <select id="setValueType">
+                                    <option value="REG_SZ">REG_SZ (String)</option>
+                                    <option value="REG_DWORD">REG_DWORD (DWORD)</option>
+                                    <option value="REG_BINARY">REG_BINARY (Binary)</option>
+                                </select>
+                            </div>
+                            <button id="setValueBtn" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Ghi giá trị
+                            </button>
+                            <div class="output-box" id="setValueOutput"></div>
+                        </div>
+
+                        <!-- Delete Value Tab -->
+                        <div class="tab-content" id="deleteValueTab">
+                            <div class="form-group">
+                                <label>Registry Path:</label>
+                                <input type="text" id="delPath" placeholder="HKEY_CURRENT_USER\Software\MyApp">
+                            </div>
+                            <div class="form-group">
+                                <label>Value Name:</label>
+                                <input type="text" id="delValueName" placeholder="MySetting">
+                            </div>
+                            <button id="deleteValueBtn" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Xóa giá trị
+                            </button>
+                            <div class="output-box" id="deleteValueOutput"></div>
+                        </div>
+
+                        <!-- Create Key Tab -->
+                        <div class="tab-content" id="createKeyTab">
+                            <div class="form-group">
+                                <label>Registry Path:</label>
+                                <input type="text" id="createKeyPath" placeholder="HKEY_CURRENT_USER\Software\MyNewApp">
+                            </div>
+                            <button id="createKeyBtn" class="btn btn-success">
+                                <i class="fas fa-plus"></i> Tạo Key
+                            </button>
+                            <div class="output-box" id="createKeyOutput"></div>
+                        </div>
+
+                        <!-- Delete Key Tab -->
+                        <div class="tab-content" id="deleteKeyTab">
+                            <div class="form-group">
+                                <label>Registry Path:</label>
+                                <input type="text" id="deleteKeyPath" placeholder="HKEY_CURRENT_USER\Software\MyApp">
+                            </div>
+                            <button id="deleteKeyBtn" class="btn btn-danger">
+                                <i class="fas fa-trash-alt"></i> Xóa Key
+                            </button>
+                            <div class="output-box" id="deleteKeyOutput"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Screenshot Panel -->
+                <div id="screenshotPanel" class="feature-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-camera"></i> Screenshot</h2>
+                        <div class="panel-actions">
+                            <button id="takeScreenshotBtn" class="btn btn-primary">
+                                <i class="fas fa-camera"></i> Chụp màn hình
+                            </button>
+                            <button id="downloadScreenshotBtn" class="btn btn-success" style="display: none;">
+                                <i class="fas fa-download"></i> Tải xuống
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel-content">
+                        <div id="screenshotContainer" class="screenshot-container">
+                            <p class="placeholder">Nhấn "Chụp màn hình" để chụp ảnh màn hình từ xa...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shutdown Panel -->
+                <div id="shutdownPanel" class="feature-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-power-off"></i> Shutdown</h2>
+                    </div>
+                    <div class="panel-content">
+                        <div class="shutdown-content">
+                            <i class="fas fa-exclamation-triangle warning-icon"></i>
+                            <h3>Cảnh báo!</h3>
+                            <p>Bạn có chắc chắn muốn tắt máy từ xa không?</p>
+                            <p class="warning-text">Hành động này sẽ tắt máy ngay lập tức!</p>
+                            <button id="shutdownBtn" class="btn btn-danger btn-lg">
+                                <i class="fas fa-power-off"></i> Xác nhận Shutdown
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Console Log -->
+        <div class="console-log">
+            <div class="console-header">
+                <h3><i class="fas fa-terminal"></i> Console Log</h3>
+                <button id="clearConsoleBtn" class="btn btn-sm">
+                    <i class="fas fa-trash"></i> Xóa
+                </button>
+            </div>
+            <div class="console-content" id="consoleContent">
+                <p class="log-entry info">System ready. Waiting for connection...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
